@@ -3,7 +3,7 @@ import SurahList from "./components/surahList";
 
 export default function Home() {
   return (
-   <main>
+   <main className="">
     <SurahList />
    </main>
     

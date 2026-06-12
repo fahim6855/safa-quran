@@ -1,6 +1,87 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+@plugin "daisyui/theme" {
+  name: "safa-light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #FAFAF9;
+  --color-base-200: #F4F4F2;
+  --color-base-300: #E7E7E4;
+  --color-base-content: #1F2937;
+
+  --color-primary: #0F766E;
+  --color-primary-content: #FFFFFF;
+
+  --color-secondary: #0B5D56;
+  --color-secondary-content: #FFFFFF;
+
+  --color-accent: #D4A017;
+  --color-accent-content: #FFFFFF;
+
+  --color-neutral: #334155;
+  --color-neutral-content: #FFFFFF;
+
+  --color-info: #0284C7;
+  --color-info-content: #FFFFFF;
+
+  --color-success: #15803D;
+  --color-success-content: #FFFFFF;
+
+  --color-warning: #D97706;
+  --color-warning-content: #FFFFFF;
+
+  --color-error: #DC2626;
+  --color-error-content: #FFFFFF;
+
+  --radius-selector: 0.75rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+}
+
+@plugin "daisyui/theme" {
+  name: "safa-dark";
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #0F172A;
+  --color-base-200: #162033;
+  --color-base-300: #1E293B;
+  --color-base-content: #E5E7EB;
+
+  --color-primary: #14B8A6;
+  --color-primary-content: #062B27;
+
+  --color-secondary: #2DD4BF;
+  --color-secondary-content: #062B27;
+
+  --color-accent: #F4C95D;
+  --color-accent-content: #2D1F00;
+
+  --color-neutral: #334155;
+  --color-neutral-content: #F8FAFC;
+
+  --color-info: #38BDF8;
+  --color-info-content: #082F49;
+
+  --color-success: #4ADE80;
+  --color-success-content: #052E16;
+
+  --color-warning: #FBBF24;
+  --color-warning-content: #451A03;
+
+  --color-error: #F87171;
+  --color-error-content: #450A0A;
+
+  --radius-selector: 0.75rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+}
+
+
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -9,8 +90,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-bengali: var(--font-bengali);
 }
 
 @media (prefers-color-scheme: dark) {

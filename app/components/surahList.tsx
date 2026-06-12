@@ -1,5 +1,7 @@
 import React from 'react'
 import { banglaNames, baseUrl } from '../lib/library';
+import { convertToBanglaNumerals } from '../lib/banglaNum';
+import Link from 'next/link';
 
 const SurahList = async () => {
       const apiUrl = baseUrl()+"?lang=bn";
@@ -9,17 +11,29 @@ const SurahList = async () => {
       const bnNameList = await banglaNames();
     
   return (
-    <main>
+    <main className='font-bengali my-8'>
       
         <ul>
-          {surahs.map((surah) => (
-            <li key={surah.id}>
-              <div className="relative">
-              <h3>{bnNameList[Number(surah.id)-1].name}</h3>
-              <p>{surah.translation}</p>
-              <p className='absolute top-4 right-4 cursor-pointer text-green-300'>▶❚❚</p>
+          {surahs.map((surah:any, index:any) => (
+            <li className='border-b border-secondary/50' key={surah.id}>
+              <div className="relative py-2 px-4">
+
+              <Link href={`#`}>
+                <h3 className='text-primary text-md sm:text-lg md:text-2xl'>
+                  <span className='text-md'> {bnNameList[index].banglaId}. </span>
+                  {bnNameList[index].name}
+                </h3>
+              </Link>
+
+              <p className='text-xs md:sm ml-6 text-base-content/80 flex gap-2'>
+                 <span>{surah.translation}</span>
+                 <span>আয়াত: {convertToBanglaNumerals(Number(surah.total_verses))}</span>
+                 <span>{surah.type === "meccan" ? "মাক্কী" : "মাদানী"}</span>
+                </p>
+              <p className='absolute top-4 right-4 cursor-pointer text-primary'>
+                {true ? '▶': '❚❚'}
+              </p>
               </div>
-              <hr />
             </li>
           ))}
         </ul>
