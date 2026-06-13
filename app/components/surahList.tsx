@@ -9,12 +9,19 @@ const SurahList = async () => {
       const data = await res.json();
       const surahs = data.surahs;
       const bnNameList = await banglaNames();
+
+      type Surah = {
+        id:string,
+        translation: string,
+        total_verses: string,
+        type: string
+      }
     
   return (
     <main className='font-bengali my-8'>
       
         <ul>
-          {surahs.map((surah:any, index:any) => (
+          {surahs.map((surah:Surah, index:any) => (
             <li className='border-b border-secondary/50' key={surah.id}>
               <div className="relative py-2 px-4">
 
